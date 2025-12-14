@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.my.klinikmanager.PasienController"
+            styleClass="app-root">
+
+    <top>
+        <VBox spacing="12" styleClass="app-header">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="KlinikManager" styleClass="brand-title"/>
+                <Label text="Pasien" styleClass="pill-chip"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox alignment="CENTER_RIGHT" spacing="10">
+                    <Label text="Area pasien" styleClass="muted-text"/>
+                    <Button text="Logout" onAction="#logout" styleClass="nav-btn-danger"/>
+                </HBox>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="8" styleClass="nav-row">
+                <Button text="Beranda" onAction="#showHome" styleClass="nav-btn"/>
+                <Button text="Jadwal Kunjungan" onAction="#showJadwal" styleClass="nav-btn"/>
+                <Button text="Batalkan Kunjungan" onAction="#showBatalkan" styleClass="nav-btn"/>
+                <Button text="Ubah Password" onAction="#showPassword" styleClass="nav-btn"/>
+                <Button text="Edit Biodata" onAction="#showBiodata" styleClass="nav-btn"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="content-scroll">
+            <content>
+                <StackPane fx:id="contentStack" alignment="TOP_CENTER" styleClass="content-stack">
+
+                    <VBox fx:id="homePane" spacing="18" visible="true" managed="true"
+                          styleClass="card hero-card" prefWidth="1060" maxWidth="1180">
+                        <HBox alignment="CENTER_LEFT" spacing="16">
+                            <VBox alignment="CENTER_LEFT" spacing="6">
+                                <Label fx:id="greetLabel" text="Halo" styleClass="heading-xl"/>
+                                <Label text="Pantau kunjungan, ubah status, dan perbarui biodata dengan tampilan baru."
+                                       wrapText="true" styleClass="muted-text"/>
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label text="Aktif" styleClass="badge-success"/>
+                        </HBox>
+
+                        <GridPane hgap="12" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="33"/>
+                                <ColumnConstraints percentWidth="33"/>
+                                <ColumnConstraints percentWidth="34"/>
+                            </columnConstraints>
+
+                            <VBox spacing="8" styleClass="mini-card" GridPane.columnIndex="0">
+                                <Label text="Jadwal Kunjungan" styleClass="mini-title"/>
+                                <Label text="Lihat daftar kunjungan yang sudah Anda booking."
+                                       wrapText="true" styleClass="muted-text"/>
+                                <Button text="Buka jadwal" onAction="#showJadwal" styleClass="ghost-btn"/>
+                            </VBox>
+
+                            <VBox spacing="8" styleClass="mini-card" GridPane.columnIndex="1">
+                                <Label text="Status &amp; Pembatalan" styleClass="mini-title"/>
+                                <Label text="Perbarui status atau batalkan kunjungan yang tidak jadi."
+                                       wrapText="true" styleClass="muted-text"/>
+                                <Button text="Kelola status" onAction="#showBatalkan" styleClass="ghost-btn"/>
+                            </VBox>
+
+                            <VBox spacing="8" styleClass="mini-card" GridPane.columnIndex="2">
+                                <Label text="Profil &amp; Password" styleClass="mini-title"/>
+                                <Label text="Perbarui biodata dan jaga keamanan akun Anda."
+                                       wrapText="true" styleClass="muted-text"/>
+                                <HBox spacing="8">
+                                    <Button text="Edit profil" onAction="#showBiodata" styleClass="ghost-btn"/>
+                                    <Button text="Ubah password" onAction="#showPassword" styleClass="ghost-btn"/>
+                                </HBox>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+
+                    <VBox fx:id="jadwalPane" spacing="14" visible="false" managed="false"
+                          styleClass="card content-card" prefWidth="1060" maxWidth="1180">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <VBox spacing="4">
+                                <Label text="Jadwal Kunjungan" styleClass="heading-md"/>
+                                <Label text="Semua kunjungan yang telah Anda jadwalkan." styleClass="muted-text"/>
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Segarkan daftar" onAction="#showJadwal" styleClass="ghost-btn"/>
+                        </HBox>
+
+                        <TableView fx:id="jadwalTable" prefHeight="380" prefWidth="1020" maxWidth="1100">
+                            <columns>
+                                <TableColumn fx:id="colTanggal" text="Tanggal" prefWidth="140"/>
+                                <TableColumn fx:id="colJam" text="Jam" prefWidth="110"/>
+                                <TableColumn fx:id="colDokter" text="Dokter" prefWidth="200"/>
+                                <TableColumn fx:id="colStatus" text="Status" prefWidth="140"/>
+                                <TableColumn fx:id="colKeluhan" text="Keluhan" prefWidth="240"/>
+                            </columns>
+                            <placeholder><Label text="Belum ada jadwal" styleClass="muted-text"/></placeholder>
+                        </TableView>
+                    </VBox>
+
+                    <VBox fx:id="batalPane" spacing="14" visible="false" managed="false"
+                          styleClass="card content-card" prefWidth="1060" maxWidth="1180">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <VBox spacing="4">
+                                <Label text="Status Kunjungan" styleClass="heading-md"/>
+                                <Label text="Pilih kunjungan untuk ubah status atau batalkan."
+                                       styleClass="muted-text"/>
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Segarkan" onAction="#showBatalkan" styleClass="ghost-btn"/>
+                        </HBox>
+
+                        <TableView fx:id="batalTable" prefHeight="320" prefWidth="1020" maxWidth="1100">
+                            <columns>
+                                <TableColumn fx:id="colBatalId" text="ID" prefWidth="80"/>
+                                <TableColumn fx:id="colBatalTanggal" text="Tanggal" prefWidth="140"/>
+                                <TableColumn fx:id="colBatalJam" text="Jam" prefWidth="110"/>
+                                <TableColumn fx:id="colBatalStatus" text="Status" prefWidth="140"/>
+                            </columns>
+                            <placeholder><Label text="Pilih kunjungan untuk ubah status" styleClass="muted-text"/></placeholder>
+                        </TableView>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <ComboBox fx:id="statusUpdateBox" promptText="Pilih status baru" prefWidth="200" styleClass="light-input"/>
+                            <Button text="Update Status" onAction="#handleUpdateStatus" styleClass="primary-btn"/>
+                            <Label fx:id="statusUpdateLabel" styleClass="muted-text"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox fx:id="passwordPane" spacing="14" visible="false" managed="false"
+                          styleClass="card content-card" prefWidth="720" maxWidth="900">
+                        <VBox spacing="4">
+                            <Label text="Ubah Password" styleClass="heading-md"/>
+                            <Label text="Gunakan password kuat untuk menjaga keamanan akun."
+                                   styleClass="muted-text"/>
+                        </VBox>
+                        <VBox spacing="10">
+                            <PasswordField fx:id="oldPassField" promptText="Password lama" />
+                            <PasswordField fx:id="newPassField" promptText="Password baru" />
+                        </VBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Button text="Simpan Password" onAction="#handleChangePassword" styleClass="primary-btn"/>
+                            <Label fx:id="passStatus" styleClass="muted-text"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox fx:id="biodataPane" spacing="14" visible="false" managed="false"
+                          styleClass="card content-card" prefWidth="720" maxWidth="900">
+                        <VBox spacing="4">
+                            <Label text="Edit Biodata" styleClass="heading-md"/>
+                            <Label text="Pastikan data kontak dan informasi pribadi selalu terbaru."
+                                   styleClass="muted-text"/>
+                        </VBox>
+                        <VBox spacing="10">
+                            <TextField fx:id="namaField" promptText="Nama Lengkap" />
+                            <TextField fx:id="emailField" promptText="Email" />
+                            <TextField fx:id="phoneField" promptText="No. Telepon" />
+                            <HBox spacing="10">
+                                <DatePicker fx:id="lahirPicker" promptText="Tanggal Lahir" />
+                                <ComboBox fx:id="genderBox" promptText="Gender (L/P)" prefWidth="140"/>
+                            </HBox>
+                            <TextField fx:id="alamatField" promptText="Alamat" />
+                        </VBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Button text="Simpan Biodata" onAction="#handleSaveBiodata" styleClass="primary-btn"/>
+                            <Label fx:id="biodataStatus" styleClass="muted-text"/>
+                        </HBox>
+                    </VBox>
+
+                </StackPane>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <stylesheets>
+        <URL value="@modern.css"/>
+    </stylesheets>
+</BorderPane>

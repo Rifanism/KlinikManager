@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.my.klinikmanager.DokterController"
+            styleClass="app-root">
+
+    <top>
+        <VBox spacing="12" styleClass="app-header">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="KlinikManager" styleClass="brand-title"/>
+                <Label text="Dokter" styleClass="pill-chip"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox alignment="CENTER_RIGHT" spacing="10">
+                    <Label text="Area dokter" styleClass="muted-text"/>
+                    <Button text="Logout" onAction="#logout" styleClass="nav-btn-danger"/>
+                </HBox>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="8" styleClass="nav-row">
+                <Button text="Beranda" onAction="#showHome" styleClass="nav-btn"/>
+                <Button text="Lihat Jadwal" onAction="#showJadwal" styleClass="nav-btn"/>
+                <Button text="Cek Kunjungan" onAction="#showKunjungan" styleClass="nav-btn"/>
+                <Button text="Buat Kunjungan" onAction="#showBuatKunjungan" styleClass="nav-btn"/>
+                <Button text="Daftar Semua Pasien" onAction="#showDaftarPasien" styleClass="nav-btn"/>
+                <Button text="Ubah Password" onAction="#showPassword" styleClass="nav-btn"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="content-scroll">
+            <content>
+                <StackPane fx:id="contentStack" styleClass="content-stack" alignment="TOP_CENTER">
+
+                    <VBox fx:id="homePane" spacing="14" visible="true" managed="true"
+                          styleClass="card hero-card" alignment="CENTER" prefWidth="960" maxWidth="1100">
+                        <Label fx:id="greetLabel" text="Halo" styleClass="heading-xl"/>
+                        <Label text="Pilih menu di atas untuk melihat jadwal, kunjungan, atau data pasien."
+                               wrapText="true" styleClass="muted-text"/>
+                    </VBox>
+
+                    <VBox fx:id="jadwalPane" spacing="12" visible="false" managed="false"
+                          styleClass="card content-card" prefWidth="960" maxWidth="1100">
+                        <Label text="Jadwal Praktek" styleClass="heading-md"/>
+                        <TableView fx:id="jadwalTable" prefHeight="360" prefWidth="960" maxWidth="1050">
+                            <columns>
+                                <TableColumn fx:id="colHari" text="Hari" prefWidth="150"/>
+                                <TableColumn fx:id="colMulai" text="Mulai" prefWidth="120"/>
+                                <TableColumn fx:id="colSelesai" text="Selesai" prefWidth="120"/>
+                            </columns>
+                            <placeholder><Label text="Belum ada jadwal" styleClass="muted-text"/></placeholder>
+                        </TableView>
+                    </VBox>
+
+                    <VBox fx:id="kunjunganPane" spacing="12" visible="false" managed="false"
+                          styleClass="card content-card" prefWidth="960" maxWidth="1100">
+                        <Label text="Kunjungan Pasien" styleClass="heading-md"/>
+                        <TableView fx:id="kunjunganTable" prefHeight="360" prefWidth="960" maxWidth="1050">
+                            <columns>
+                                <TableColumn fx:id="colKunjunganId" text="ID" prefWidth="70"/>
+                                <TableColumn fx:id="colKunjunganPasien" text="Pasien" prefWidth="150"/>
+                                <TableColumn fx:id="colKunjunganTanggal" text="Tanggal" prefWidth="120"/>
+                                <TableColumn fx:id="colKunjunganJam" text="Jam" prefWidth="90"/>
+                                <TableColumn fx:id="colKunjunganStatus" text="Status" prefWidth="100"/>
+                                <TableColumn fx:id="colKunjunganKeluhan" text="Keluhan" prefWidth="200"/>
+                            </columns>
+                            <placeholder><Label text="Belum ada kunjungan" styleClass="muted-text"/></placeholder>
+                        </TableView>
+                    </VBox>
+
+                    <VBox fx:id="buatPane" spacing="12" visible="false" managed="false"
+                          styleClass="card content-card" prefWidth="720" maxWidth="900">
+                        <Label text="Buat Kunjungan" styleClass="heading-md"/>
+                        <TextField fx:id="buatPasienIdField" promptText="ID Pasien"/>
+                        <DatePicker fx:id="buatTanggalPicker" promptText="Tanggal"/>
+                        <TextField fx:id="buatJamField" promptText="Jam (HH:mm)"/>
+                        <TextArea fx:id="buatKeluhanArea" promptText="Keluhan" prefRowCount="3"/>
+                        <Button text="Simpan Kunjungan" onAction="#handleBuatKunjungan" styleClass="primary-btn"/>
+                        <Label fx:id="buatStatus" styleClass="muted-text"/>
+                    </VBox>
+
+                    <VBox fx:id="pasienPane" spacing="12" visible="false" managed="false"
+                          styleClass="card content-card" prefWidth="960" maxWidth="1100">
+                        <Label text="Data Pasien" styleClass="heading-md"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <TextField fx:id="cariPasienField" promptText="Cari nama pasien" prefHeight="36"/>
+                            <Button text="Cari" onAction="#handleCariPasien" styleClass="primary-btn"
+                                    minHeight="36" prefHeight="36" maxHeight="36"/>
+                        </HBox>
+                        <TableView fx:id="pasienTable" prefHeight="360" prefWidth="960" maxWidth="1050">
+                            <columns>
+                                <TableColumn fx:id="colPasienId" text="ID" prefWidth="70"/>
+                                <TableColumn fx:id="colPasienNama" text="Nama" prefWidth="150"/>
+                                <TableColumn fx:id="colPasienEmail" text="Email" prefWidth="150"/>
+                                <TableColumn fx:id="colPasienPhone" text="Telepon" prefWidth="120"/>
+                                <TableColumn fx:id="colPasienGender" text="Gender" prefWidth="80"/>
+                                <TableColumn fx:id="colPasienAlamat" text="Alamat" prefWidth="150"/>
+                            </columns>
+                            <placeholder><Label text="Data pasien tidak ditemukan" styleClass="muted-text"/></placeholder>
+                        </TableView>
+                        <Label fx:id="pasienStatus" styleClass="muted-text"/>
+                    </VBox>
+
+                    <VBox fx:id="passwordPane" spacing="12" visible="false" managed="false"
+                          styleClass="card content-card" prefWidth="720" maxWidth="900">
+                        <Label text="Ubah Password" styleClass="heading-md"/>
+                        <PasswordField fx:id="oldPassField" promptText="Password lama"/>
+                        <PasswordField fx:id="newPassField" promptText="Password baru"/>
+                        <Button text="Simpan Password" onAction="#handleChangePassword" styleClass="primary-btn"/>
+                        <Label fx:id="passStatus" styleClass="muted-text"/>
+                    </VBox>
+
+                </StackPane>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <stylesheets>
+        <URL value="@modern.css"/>
+    </stylesheets>
+</BorderPane>

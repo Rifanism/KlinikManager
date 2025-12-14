@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.my.klinikmanager.LoginController"
+            styleClass="app-root">
+
+    <center>
+        <HBox alignment="CENTER" spacing="32" style="-fx-padding: 48 56;">
+            <VBox spacing="16" alignment="CENTER_LEFT" styleClass="card hero-card" style="-fx-max-width: 360;">
+                <Label text="KlinikManager" styleClass="heading-xl"/>
+                <Label text="Kelola jadwal, kunjungan, dan data pasien dengan cepat."
+                       wrapText="true" styleClass="muted-text"/>
+                <Label text="Akses aman untuk dokter dan pasien." styleClass="badge-success"/>
+            </VBox>
+
+            <VBox spacing="18" alignment="CENTER" styleClass="card content-card" style="-fx-max-width: 520; -fx-min-width: 440;">
+                <Label text="Masuk" styleClass="heading-md"/>
+
+                <VBox spacing="12" prefWidth="360">
+                    <TextField fx:id="usernameField" promptText="Username" />
+                    <PasswordField fx:id="passwordField" promptText="Password" />
+                </VBox>
+
+                <Button text="Login" maxWidth="260" onAction="#handleLogin" styleClass="primary-btn"/>
+
+                <Hyperlink text="Belum punya akun? Register"
+                           onAction="#goToRegister"
+                           styleClass="muted-text"/>
+
+                <Label fx:id="statusLabel" styleClass="muted-text"/>
+            </VBox>
+        </HBox>
+    </center>
+
+    <stylesheets>
+        <URL value="@modern.css"/>
+    </stylesheets>
+</BorderPane>
